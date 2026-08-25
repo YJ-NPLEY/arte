@@ -79,8 +79,11 @@ export const RecommendSection: React.FC = () => {
           backgroundColor: "#000000",
         }}
       />
-      {/* "북 큐레이션" fills in as a pink box, left to right, before the
-          label itself (title + #미래/AI tag + date) rises in on top of it. */}
+      {/* "북 큐레이션" fills in as a pink box, left to right, and the label
+          itself (title + #미래/AI tag + date) then fades in over it - a
+          plain opacity-in, not the rise treatment the rest of the page
+          uses, so the tag reads as one block instead of climbing into
+          place. The book covers' own overlaid text is untouched. */}
       <Interactive.Div
         name="북 큐레이션 title pink fill"
         style={{
@@ -96,7 +99,7 @@ export const RecommendSection: React.FC = () => {
           }),
         }}
       />
-      <RiseWindow
+      <FadeWindow
         name="북 큐레이션 label"
         top={BOOK_CURATION_TOP + 80}
         left={260}
