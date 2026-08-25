@@ -1,8 +1,8 @@
 import { Fragment } from "react";
-import { Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
 import { FadeWindow, ScaleWindow, SlideWindow, DrawnBorder } from "./PageWindow";
 
 // 문서: text fades in (no rise/mask), only the cover art scales 120% -> 100%.
+// The revised design drops the black rule that used to sit under the title.
 // The flick that brings this section into view is 30 frames (160-190), so
 // every "from" here is offset by 26 - just short of that - meaning the
 // motion is only really getting underway once the section is actually on
@@ -38,26 +38,9 @@ const CARDS = [
 ];
 
 export const DocSection: React.FC = () => {
-  const frame = useCurrentFrame();
-
   return (
     <>
       <FadeWindow name="Doc title" top={684} left={160} width={1600} height={62} from={BASE_DELAY} />
-      <Interactive.Div
-        name="Doc title underline"
-        style={{
-          position: "absolute",
-          top: 762,
-          left: 160,
-          height: 4,
-          backgroundColor: "#000000",
-          width: interpolate(frame, [BASE_DELAY + 16, BASE_DELAY + 40], [0, 1600], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
-        }}
-      />
 
       {/* Tabs fan out from "전체" (arte-document's ListHeader technique):
           the anchor chip just steps in, every other chip starts stacked on

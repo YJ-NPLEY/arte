@@ -1,11 +1,24 @@
 import { Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
-import { RiseWindow, ScaleWindow, CascadeWindow, DrawnBorder } from "./PageWindow";
+import { RiseWindow, ScaleWindow, DrawnBorder } from "./PageWindow";
 
 const BASE_DELAY = 26;
 
-// 공지·소식 rows all start gathered on the first row's slot, then riffle
-// open downward into their resting positions.
+// 공지·소식 rows reveal one after another from the top down. Each row is
+// masked to its own slot and its own copy rises up into it, so a row only
+// ever shows its own headline.
+//
+// The earlier pass had them gathered on the first row's slot and riffling
+// open downward, which meant every row's crop layer was offset onto its
+// neighbours' page coordinates while it travelled. Mid-motion that showed
+// the wrong headline in a slot (and, once a row's offset was past its own
+// 39px height, nothing at all until it snapped in) - so the list read as
+// rows shuffling and dropping out. Row-local reveals cannot do that.
 const NOTICE_ROWS = [4226, 4299, 4372, 4444, 4517, 4590];
+
+// Tight enough to still read as one run down the list rather than six
+// separate reveals. The reveal itself keeps RiseWindow's own 22-frame
+// default, so it matches every other text block on the page.
+const NOTICE_STAGGER = 4;
 
 export const EventNoticeSection: React.FC = () => {
   const frame = useCurrentFrame();
@@ -53,15 +66,14 @@ export const EventNoticeSection: React.FC = () => {
         }}
       />
       {NOTICE_ROWS.map((top, i) => (
-        <CascadeWindow
+        <RiseWindow
           key={top}
           name={`공지·소식 row ${i + 1}`}
           top={top}
           left={900}
           width={860}
           height={39}
-          startOffset={top - NOTICE_ROWS[0]}
-          from={BASE_DELAY + 18 + i * 3}
+          from={BASE_DELAY + 18 + i * NOTICE_STAGGER}
         />
       ))}
     </>

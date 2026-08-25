@@ -202,56 +202,6 @@ export const SlideWindow: React.FC<{
   );
 };
 
-// A row that starts gathered at another row's slot (startOffset px above its
-// own resting place) and snaps down into position - the "촤르륵" riffle-open
-// used for the 공지·소식 list.
-export const CascadeWindow: React.FC<{
-  name: string;
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-  startOffset: number;
-  from: number;
-  duration?: number;
-}> = ({ name, top, left, width, height, startOffset, from, duration = 20 }) => {
-  const frame = useCurrentFrame();
-
-  return (
-    <div
-      style={{ position: "absolute", top, left, width, height, overflow: "hidden" }}
-    >
-      <Interactive.Div
-        name={name}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width,
-          height,
-          overflow: "hidden",
-          translate: interpolate(frame, [from, from + duration], [`0px ${-startOffset}px`, "0px 0px"], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
-          opacity: interpolate(frame, [from, from + Math.min(duration, 12)], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: Easing.out(Easing.quad),
-          }),
-        }}
-      >
-        <Img
-          name="Page"
-          src={staticFile(PAGE)}
-          style={{ position: "absolute", top: -top, left: -left, width: 1920, maxWidth: "none" }}
-        />
-      </Interactive.Div>
-    </div>
-  );
-};
-
 // A plain crop with no entrance motion - for elements that should just be
 // there once the page scrolls under them (partner-logo banner, footer).
 export const StaticWindow: React.FC<{
